@@ -668,3 +668,52 @@ h1[tabindex="-1"]:focus {
 		font-size: large;
 	}
 }
+
+/* Thumbnail strip under the gallery lightbox (see gallery.js) */
+.lb-thumbs {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 10px;
+	display: flex;
+	gap: 6px;
+	max-width: 100%;
+	overflow-x: auto;
+	padding: 8px 16px;
+	box-sizing: border-box;
+	scrollbar-width: thin;
+}
+.lb-thumbs::before, .lb-thumbs::after {
+	content: "";
+	margin: auto;
+}
+.lb-thumb {
+	flex: 0 0 auto;
+	padding: 0;
+	border: 2px solid transparent;
+	border-radius: 3px;
+	background: none;
+	cursor: pointer;
+	opacity: 0.5;
+	transition: opacity 0.2s;
+}
+.lb-thumb img {
+	display: block;
+	width: 96px;
+	height: 54px;
+	object-fit: cover;
+	border-radius: 1px;
+}
+.lb-thumb:hover, .lb-thumb:focus-visible {
+	opacity: 0.9;
+}
+.lb-thumb.active {
+	opacity: 1;
+	border-color: white;
+}
+@media only screen and (max-width: 600px) {
+	.lb-thumb img {
+		width: 64px;
+		height: 36px;
+	}
+}
