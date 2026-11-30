@@ -29,23 +29,8 @@ function Location(uuid, name, country, mapName){
 function ContentViewModel(){
 	var self = this;
 	
-	self.mode = ko.observable('default');
 	self.tripGroups = ko.observableArray([]);
 	self.locationsLoaded = ko.observable(false);
-	
-	self.showDefault = function(){
-		self.mode('default');
-	}
-		
-	self.showLocationHistory = function(){
-		self.mode('history');
-		$( "#history-wrapper" ).accordion({
-			collapsible: true, 
-			heightStyle: "content", 
-			active: false,
-			icons: false
-		});
-	}
 
 	var trips = {};
 
