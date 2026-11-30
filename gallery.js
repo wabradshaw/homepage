@@ -2,7 +2,7 @@
 // Lightbox2 has no thumbnail option, so this wraps its changeImage method.
 $(function(){
 	var GALLERY_PATH = "/images/gallery/";
-	var STRIP_SPACE = 100; // vertical room the strip needs below the image, in px
+	var STRIP_SPACE = 115; // vertical room the strip needs at the bottom of the window, in px
 
 	var originalChangeImage = lightbox.changeImage;
 	var $strip = null;
@@ -49,13 +49,41 @@ $(function(){
 		}
 	}
 
+	// Height the caption block will take up when it's the given width
+	var $measure = null;
+	function captionHeight(title, width){
+		if(!$measure){
+			$measure = $('<div class="lb-dataContainer" aria-hidden="true" style="position:absolute; left:-9999px; top:0; visibility:hidden;">' +
+				'<div class="lb-data"><div class="lb-details"><span class="lb-caption"></span><span class="lb-number">Image 1 of 1</span></div></div></div>')
+				.appendTo(lightbox.$lightbox);
+		}
+		$measure.width(width);
+		$measure.find(".lb-caption").html(title || "");
+		return $measure.outerHeight(true);
+	}
+
+	// Largest image height that leaves room for the caption and the strip
+	function fitHeight(self, imageNumber){
+		var available = $(window).height() - self.options.positionFromTop - STRIP_SPACE;
+		var maxWidth = $(window).width() - 40;
+		var thumb = $strip.children().eq(imageNumber).find("img")[0];
+		var ratio = (thumb && thumb.naturalHeight) ? thumb.naturalWidth / thumb.naturalHeight : 16 / 9;
+		var height = available - 60;
+		// The caption gets narrower (and taller) as the image shrinks, so settle it in a few passes
+		for(var pass = 0; pass < 3; pass++){
+			var width = Math.min(maxWidth, height * ratio) + 8;
+			height = available - 18 - captionHeight(self.album[imageNumber].title, width);
+		}
+		return Math.max(150, Math.floor(height));
+	}
+
 	lightbox.changeImage = function(imageNumber){
 		if(isGallery(this.album)){
-			// Leave room for the strip when the image is fitted to the window
-			this.options.maxHeight = Math.max(150, $(window).height() - this.options.positionFromTop - STRIP_SPACE - 90);
 			if(stripAlbum !== this.album){
 				buildStrip(this.album);
 			}
+			// Leave room for the caption and the strip when the image is fitted to the window
+			this.options.maxHeight = fitHeight(this, imageNumber);
 			$strip.show();
 			highlight(imageNumber);
 		} else {

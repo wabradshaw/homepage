@@ -20,7 +20,7 @@
 		<script src="locations.js"></script>
 		<script src="content.js"></script>
 		<script src="scrolling.js?v=2.1"></script>
-		<script src="gallery.js?v=1"></script>				
+		<script src="gallery.js?v=2"></script>				
         <title>William Bradshaw</title>
 		
 		<link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png">
@@ -138,7 +138,6 @@
 							The Tilewoods is a tile placement game about cultivating the most beautiful forest. Will you take a tile, or make it more valuable?
 						</div>
 						<div class="project-actions">
-							<a href="/tilewoods/"><span>Learn More</span></a>
 						</div>
 					</div>
 				</div>
@@ -149,7 +148,11 @@
 							<img class="bright-image" src="./images/spin-it-wb.png"/>
 						</div>
 						<div class="project-descriptor">
-							Spin that wheel! Spin It is a party game about spinning dice and taking risks. A collaboration with Andrew Beardsley & Ellie Dix.
+							Spin that wheel! Spin It is a party game about spinning dice and taking risks. A collaboration with <span id="spinit-collaborators">Andrew Beardsley &amp; Ellie Dix</span>.
+							<script>
+								// Show the two collaborators in a random order on each load
+								if(Math.random() < 0.5){ document.getElementById("spinit-collaborators").textContent = "Ellie Dix & Andrew Beardsley"; }
+							</script>
 						</div>
 						<div class="project-actions">
 							<a href="/spinit/"><span>Learn More</span></a>
@@ -180,7 +183,6 @@
 							Foodmongers is a cooperative game where players are chefs, struggling to find and prepare the ingredients for a perfect menu.
 						</div>
 						<div class="project-actions">
-							<a href="/foodmongers/"><span>Learn More</span></a>
 						</div>
 					</div>
 				</div>
@@ -194,7 +196,6 @@
 							Lamassu is a tableau-building game where players set up combos while carving and painting ancient Assyrian sculpture.
 						</div>
 						<div class="project-actions">
-							<a href="/lamassu/"><span>Learn More</span></a>
 						</div>
 					</div>
 				</div>
@@ -208,9 +209,14 @@
 							Various board games, inserts and doohickeys that don't fit anywhere else. Or at least, the ones that I've got around to photographing.
 						</div>
 						<div class="project-actions">
-							<a href="./images/gallery/Norns-Physical.jpg" data-lightbox="gallery" data-title="&lt;strong&gt;Norns&lt;/strong&gt; - The original board game version of my Norns video game"><span>Gallery</span></a>
+							<a href="./images/gallery/Boyds1.jpg" data-lightbox="gallery" data-title="&lt;strong&gt;Boyds&lt;/strong&gt; - An abstract strategy game in the same vein as Hive. Win by surrounding your opponent.&lt;br/&gt;The different pieces: Chicks, Divers, Soarers, Hunters, Watchers and Roosters."><span>Gallery</span></a>
 						</div>
 						<div class="gallery-links" hidden>
+							<a href="./images/gallery/Boyds2.jpg" data-lightbox="gallery" data-title="&lt;strong&gt;Boyds&lt;/strong&gt; - An abstract strategy game in the same vein as Hive. Win by surrounding your opponent.&lt;br/&gt;The starting position. Blue to start." tabindex="-1"></a>
+							<a href="./images/gallery/Boyds3.jpg" data-lightbox="gallery" data-title="&lt;strong&gt;Boyds&lt;/strong&gt; - An abstract strategy game in the same vein as Hive. Win by surrounding your opponent.&lt;br/&gt;The game begins." tabindex="-1"></a>
+							<a href="./images/gallery/Boyds4.jpg" data-lightbox="gallery" data-title="&lt;strong&gt;Boyds&lt;/strong&gt; - An abstract strategy game in the same vein as Hive. Win by surrounding your opponent.&lt;br/&gt;Plenty of boyds in danger." tabindex="-1"></a>
+							<a href="./images/gallery/Boyds5.jpg" data-lightbox="gallery" data-title="&lt;strong&gt;Boyds&lt;/strong&gt; - An abstract strategy game in the same vein as Hive. Win by surrounding your opponent.&lt;br/&gt;Green victory! Flocking the Chick in let the Soarer escape and surround blue&rsquo;s Diver." tabindex="-1"></a>
+							<a href="./images/gallery/Norns-Physical.jpg" data-lightbox="gallery" data-title="&lt;strong&gt;Norns&lt;/strong&gt; - The original board game version of my Norns video game" tabindex="-1"></a>
 							<a href="./images/gallery/Uros1.jpg" data-lightbox="gallery" data-title="&lt;strong&gt;Uros&lt;/strong&gt; - The physical version of the board game Uros for the designer Paul Mansfield" tabindex="-1"></a>
 							<a href="./images/gallery/Uros2.jpg" data-lightbox="gallery" data-title="&lt;strong&gt;Uros&lt;/strong&gt; - The physical version of the board game Uros for the designer Paul Mansfield" tabindex="-1"></a>
 							<a href="./images/gallery/Uros3.jpg" data-lightbox="gallery" data-title="&lt;strong&gt;Uros&lt;/strong&gt; - The physical version of the board game Uros for the designer Paul Mansfield" tabindex="-1"></a>

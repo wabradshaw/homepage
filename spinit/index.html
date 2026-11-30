@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Spin It!</title>
+	<meta name="description" content="Spin It! is a party game about spinning dice and taking risks.">
+	<link rel="stylesheet" href="../lightbox/lightbox.css">
+	<link rel="stylesheet" href="spinit.css?v=5">
+	<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-32x32.png">
+	<script src="../jquery/jquery-3.1.1.min.js"></script>
+	<script src="../lightbox/lightbox.js"></script>
+	<script>lightbox.option({ alwaysShowNavOnTouchDevices: true });</script>
+	<script src="../gallery.js?v=2"></script>
+	<script src="spinit.js?v=4" defer></script>
+</head>
+<body class="spinit">
+	<a class="skip-link" href="#main">Skip to content</a>
+
+	<!-- The spinning wheel behind everything; loaded by spinit.js.
+	     Needs the page served over http(s): browsers block fetch() on file:// -->
+	<div class="wheel" id="wheel" aria-hidden="true"></div>
+
+	<main id="main" class="si-main" tabindex="-1">
+		<h1 class="si-title">
+			<img src="../images/spinit/title-spin.svg" alt="Spin" class="si-title-spin">
+			<img src="../images/spinit/title-it.svg" alt="It!" class="si-title-it">
+		</h1>
+
+		<!-- Order is shuffled on load by spinit.js -->
+		<p class="si-byline">By
+			<span id="designers"><span class="designer"><a href="https://www.thedarkimp.com/">Ellie Dix</a></span>, <span class="designer"><a href="../index.html">William Bradshaw</a></span> and <span class="designer">Andrew Beardsley</span></span>
+		</p>
+
+		<div class="si-card">
+			<p>Spin It is a party game about spinning dice and taking risks.</p>
+			<p>Play cards to bet what the roll will be. Pour the dice in and spin the wheel! Don't play it too safe, the riskiest card wins!</p>
+			<ul class="si-stats">
+				<li>2-7 players</li>
+				<li>25 mins</li>
+				<li>Age 6+</li>
+			</ul>
+		</div>
+
+		<ul class="si-actions">
+			<li>
+				<button type="button" class="die die-red" id="video-button">
+					<span class="die-label">Video</span>
+				</button>
+			</li>
+			<li>
+				<!-- Gallery: the first photo is on this button, the rest are in the hidden list below -->
+				<a class="die die-white" href="../images/gallery/SpinIt1.jpg" data-lightbox="spinit" data-title="&lt;strong&gt;Spin It!&lt;/strong&gt; - The wheel and the dice.">
+					<span class="die-label">Gallery</span>
+				</a>
+				<div class="gallery-links" hidden>
+					<a href="../images/gallery/SpinIt2.jpg" data-lightbox="spinit" data-title="&lt;strong&gt;Spin It!&lt;/strong&gt; - Pick your cards and place your bets." tabindex="-1"></a>
+					<a href="../images/gallery/SpinIt3.jpg" data-lightbox="spinit" data-title="&lt;strong&gt;Spin It!&lt;/strong&gt; - Pour the dice in." tabindex="-1"></a>
+					<a href="../images/gallery/SpinIt4.jpg" data-lightbox="spinit" data-title="&lt;strong&gt;Spin It!&lt;/strong&gt; - Spin the wheel!" tabindex="-1"></a>
+					<a href="../images/gallery/SpinIt5.jpg" data-lightbox="spinit" data-title="&lt;strong&gt;Spin It!&lt;/strong&gt; - See where they land." tabindex="-1"></a>
+					<a href="../images/gallery/SpinIt6.jpg" data-lightbox="spinit" data-title="&lt;strong&gt;Spin It!&lt;/strong&gt; - Activate the round's effects." tabindex="-1"></a>
+					<a href="../images/gallery/SpinIt7.jpg" data-lightbox="spinit" data-title="&lt;strong&gt;Spin It!&lt;/strong&gt; - Start the reveal, 49 is winning." tabindex="-1"></a>
+					<a href="../images/gallery/SpinIt8.jpg" data-lightbox="spinit" data-title="&lt;strong&gt;Spin It!&lt;/strong&gt; - 23 takes it!" tabindex="-1"></a>
+				</div>
+			</li>
+			<li>
+				<!-- TODO: sell sheet. Swap this button for a link once it's ready -->
+				<button type="button" class="die die-yellow" data-soon="Sell sheet coming soon">
+					<span class="die-label">Sell Sheet</span>
+				</button>
+			</li>
+			<li>
+				<!-- TODO: rules. Swap this button for a link once they're ready -->
+				<button type="button" class="die die-blue" data-soon="Rules coming soon">
+					<span class="die-label">Rules</span>
+				</button>
+			</li>
+		</ul>
+	</main>
+
+	<a class="si-copyright" href="../index.html">&copy;W.A.Bradshaw</a>
+
+	<!-- Video pop-up. Set data-youtube to the video's ID (the part after watch?v=) -->
+	<dialog class="si-video" id="video-dialog" data-youtube="" aria-label="Spin It video">
+		<button type="button" class="si-video-close" aria-label="Close video">&times;</button>
+		<div class="si-video-frame" id="video-frame">
+			<p class="si-video-soon">Video coming soon</p>
+		</div>
+	</dialog>
+
+	<!-- "Coming soon" pop-up for anything not ready yet; the message comes from the button's data-soon -->
+	<dialog class="si-video" id="soon-dialog" aria-labelledby="soon-message">
+		<button type="button" class="si-video-close" aria-label="Close">&times;</button>
+		<div class="si-video-frame">
+			<p class="si-video-soon" id="soon-message">Coming soon</p>
+		</div>
+	</dialog>
+</body>
+</html>
