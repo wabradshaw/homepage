@@ -268,8 +268,8 @@ button.button { font-family: inherit; background: none; border: 0; padding: 0; }
 		<div class="row">
 			<!-- 2. Trailer -->
 			<a class="frame button small" data-frame="small" href="#trailer" id="trailer-button">Trailer</a>
-			<!-- 4. Private alpha: the waiting list's sign-up form -->
-			<a class="frame button small" data-frame="small" href="https://forms.gle/bf7khW6YthJywHiAA" target="_blank" rel="noopener">Private <br class="split">Alpha</a>
+			<!-- 4. Try the prototype: the waiting list's sign-up form -->
+			<a class="frame button small" data-frame="small" href="https://forms.gle/bf7khW6YthJywHiAA" target="_blank" rel="noopener">Try the <br class="split">prototype</a>
 			<!-- 3. Gallery -->
 			<a class="frame button small" data-frame="small" href="../images/gallery/NornsGame1.jpg" data-lightbox="norns">Gallery</a>
 		</div>
@@ -804,6 +804,8 @@ function rebuild() {
 }
 
 function draw() {
+	// Nothing to draw into while the window has no size (a hidden frame).
+	if (!under.width || !under.height) return;
 	if (dirty) rebuild();
 	const { fit, glyphH, gr, sunX, moonX, midY, line, inner, innerPts } = geo;
 	ctx.drawImage(under, 0, 0, W, H);
